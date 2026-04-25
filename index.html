@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTIF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bagamoyo Islamic Secondary Scholl</title>
+        <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;;
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'segoe UI', Tohama, Geneva, Verdana, sans-serrif;
+                line-height: 1.6;
+                color: #333;
+            }
+
+            /*HEADER + MENU*/
+            header {
+                background: #0d5c3f;
+                color: white;
+                padding: 1rem 0;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                box-shadow: 0 2px 5px rgb(0,0,0,0.2);
+            }
+
+            nav {
+                max-width: 1200px;
+                margin: auto;
+                padding: 0 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+                font-weight: bold;
+            }
+
+            .nav-links {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .nav-links a{
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+                transition: 0.3s;
+            }
+
+            .nav-links a:hover {
+                color: #f4d03f;
+            }
+
+            /*CONTACT IKAWE KULIA KABISA*/
+            .nav-links li:last-child {
+                margin-left: auto;
+            }
+
+            .contact-btn{
+                background: #f4d03f;
+                color: #0d5c3f !important;
+                padding: 8px 20px;
+                border-radius: 5px;
+                font-weight: bold !important;
+            }
+
+            .contact-btn:hover {
+                background: #f7dc6f;
+                color: #0d5c3f !important;
+            }
+
+            /*HERO SECTION*/
+            .hero {
+                background: linear-gradient(rgb(13, 63, 0.85), rgb(13, 92, 63, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1') center/cover;
+                color: white;
+                text-align: center;
+                padding: 120px 20px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1.3rem;
+                margin-bottom: 2rem;
+            }
+
+            .btn {
+                background: #f4d03f;
+                color: #0d5c3f;
+                padding: 14px 35px;
+                text-decoration: none;
+                border-radius: 5px;
+                font-weight: bold;
+                display: inline-block;
+            }
+
+            /*SECTION*/
+            .container {
+                max-width: 1100px;
+                margin: auto;
+                padding: 80px 20px;
+            }
+
+            secction h2{
+                text-align: center;
+                color: #0d5c3f;
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+
+            /*ABOUT*/
+            #about {
+                background: #f9f9f9;
+            }
+
+            #about p {
+                text-align: center;
+                max-width: 800px;
+                margin: auto;
+                font-size: 1.1rem;
+            }
+
+            /*GOOGLE PHOTO STYLE*/
+            .gallery {
+                columns: 4 250px; /* Column 4, kila column min 250px*/
+                column-gap: 15px;
+                padding: 20px 0;
+            }
+
+            .gallery img {
+                width: 100%;
+                height: auto;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                display: block;
+                break-inside: avoid; /*zuia picha isikatike katikati*/
+                transition: transform 0.3s, box-shadow 0.3s;
+            }
+
+            .gallery img:hover {
+                transform: scale(1.03);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+                cursor: pointer;
+            }
+
+            /*SIMU: COLUMN 2 TU*/
+            @media (max-width: 768px) {
+                .gallery {
+                    columns: 2 150px;
+                    column-gap: 10px;
+                }
+
+                .gallery img {
+                    margin-bottom: 10px;
+                }
+            }
+
+            /*SIMU NDOGO SANA: COLUMN 1*/
+            @media (max-width: 480px) {
+                .gallery {
+                    columns: 1;
+                }
+            }
+
+            /*PROGRAMS*/
+            .programs-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+            }
+
+            .program-card {
+                background: white;
+                padding: 2.5rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+                border-top: 4px solid #0d5c3f;
+                transition: 0.3s;
+            }
+
+            .program-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .program-card h3 {
+                color: #0d5c3f;
+                margin-bottom: 1rem;
+            }
+
+            /*ADMISSION*/
+            #admission {
+                background: #f9f9f9;
+            }
+
+            .admission-content {
+                max-width: 700px;
+                margin: auto;
+                text-align: center;
+            }
+            .admission-content ul {
+                text-align: left;
+                margin: 2rem 0;
+                display: inline;
+            }
+
+            .admission-content li {
+                margin-bottom: 0.8rem;
+            }
+
+            /*DARK MODE STYLE*/
+            body.dark-mode {
+                background: #121212;
+                color: #e0e0e0;
+            }
+
+            body.dark-mode header {
+                background: #1f1f1f;
+            }
+
+            body.dark-mode #about,
+            body.dark-mode #admission {
+                background: #1a1a1a;
+            }
+
+            body.dark-mode .program-card {
+                background: #1f1f1f;
+                color: #e0e0e0;
+                border-top: 4px solid #f4d03f;
+            }
+
+            body.dark-mode  h2,
+            body.dark-mode .program-card h3 {
+                color: #0a0a0a;
+            }
+
+            /*FIX MANENO MEUSI YAWE MEUPE KWENYE DARK MODE*/
+            body.dark-mode {
+                background: #121212;
+                color: #e0e0e0; /*Hii ndio inafanya maneno yote yawe meupe*/
+            } 
+
+            body.dark-mode p,
+            body.dark-mode li,
+            body.dark-mode span,
+            body.dark-mode div,
+            body.dark-mode a {
+                color: #e0e0e0 !important;
+            }
+
+            body.dark-mode h1,
+            body.dark-mode h2,
+            body.dark-mode h3,
+            body.dark-mode h4 {
+                color: #f4d03f; /*Vichwa vinakuwa njano*/ 
+            }
+
+            body.dark-mode .contact-btn {
+                color: #0d5c3f !important; /*Button ya contact ibaki inasomeka*/
+            }
+
+            body.dark-mode #about ul li {
+                color: #e0e0e0; /*List za about Us ziwe nyeupe*/
+            }
+
+            body.dark-mode .program-card p {
+                color: #e0e0e0; /*Maelezo ya programu yawe meupe*/
+            }
+
+            body.dark-mode #admission h3 {
+                color: #f4d03f; /*Vichwa vya admission viwe njano*/
+            }
+
+            body.dark-mode #admission ul li {
+                color: #e0e0e0; /*List ya admission iwe nyeupe*/
+            }
+
+            /*DARK MODE BUTTON KWENYE MENU*/
+            .theme-toggle-nav {
+                background: none;
+                border: none;
+                font-size: 22px;
+                cursor: pointer;
+                padding: 5px 10px;
+                border-radius: 5px;
+                transition: 0.3s;
+            }
+
+            .theme-toggle-nav:hover {
+                background: rgba(244, 208, 63, 0.2);
+            }
+            
+
+            /*CONTACT + MAP*/
+            #contact {
+                background: #f4d03f;
+                color: white;
+            }
+
+            /*CONTACT SECTION*/
+            #contact {
+                background: #0d5c3f;
+                color: white;
+            }
+
+            #contact h2 {
+                color: white;
+            }
+
+            .contact-info {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .contact-info h3 {
+                color: #e0e0e0;
+                margin-bottom: 1rem;
+            }
+
+            /*FOOTER*/
+            footer {
+                background: #062e1f;
+                color: white;
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            /*MOBILE*/
+            @media (max-width: 768px) {
+                .nav-links {
+                    gap: 1rem;
+                    font-size: 0.9rem;
+                }
+                .hero h1 {
+                    font-size: 2rem;
+                }
+                .logo {
+                    font-size: 1.1rem;
+                }
+            }
+
+            /*WHATSAPP ICON INAYOCHEZA CHEZA*/
+            .whatsapp-float {
+                position: fixed;
+                width: 60px;
+                height: 60px;
+                bottom: 25px;
+                right: 25px;
+                background-color: #25D366;
+                color: white;
+                border-radius: 50px;
+                text-align: center;
+                font-size: 30px;
+                box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0% {
+                    transform: scale(1);
+                    box-shadow: 0 0 rgba(37, 211, 102, 0.7);
+                }
+
+                70% {
+                    transform: scale(1);
+                    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+                }
+
+                100% {
+                    transform: scale(1);
+                    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+                }
+            }
+
+            .whatsapp-float:hover {
+                background-color: #128C7E;
+            }
+
+            @media (max-width: 768px) {
+                .whatsapp-float {
+                    width: 50px;
+                    height: 50px;
+                    bottom: 20px;
+                    right: 20px;
+                }
+            }
+
+            /*FIX: ZUIA HIRIZONTAL SCROLL BILA KUHARIBU VERTICAL*/
+            body {
+                overflow-x: hidden;
+                position: sticky; /*Hii inaruhusu scroll ya chini juu*/
+            }
+
+            *{
+                box-sizing: border-box;
+            }
+
+            img, iframe, video {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /*SIMU TU*/
+            @madia (max-width: 768px) {
+                section {
+                    padding: 60px 15px; /*hii kusheki kulia*/
+                }
+
+                .map-container iframe {
+                    width: 100% !important; /*Lazimisha map isizidi*/
+                }
+            }
+
+            /*FIX GARRELY KWENYE SIMU*/
+            @media (max-width: 768px) {
+                .container {
+                    padding: 0 15px; /*Punguza padding pembeni*/
+                }
+
+                section {
+                    padding: 60px 0; /*Ondoa padding kubwa kulia kushoto*/
+                }
+
+                .map-container {
+                    height: 300px; /*Fanya map iwe fupi kwenye simu*/
+                }
+
+                .program-card {
+                    margin: 10px 0; /*Ondoa margin pembeni*/
+                }
+
+                /*Hakikisha hakuna element inayozidi 100%*/
+                #home, #about, #gallery, #programs, #admission, #contact {
+                    width: 100%;
+                    overflow-x: hidden;
+                }
+            }
+
+            @media (max-width: 768px) {
+                /*FIX HEADER NZIMA*/
+                header {
+                    padding: 10px 15px;
+                }
+
+                nav {
+                    flex-wrap: wrap; /*ruhusu menu iruke mstari*/
+                }
+
+                .logo {
+                    width: 100%;
+                    margin-bottom: 10px;
+                    text-align: center;
+                }
+
+                /*FIX MENU IBEBEKE*/
+                .nav-links {
+                    width: 100%;
+                    display: flex;
+                    flex-wrap: wrap; /*MUHIMU SANA*/
+                    justify-content: center;
+                    gap: 8px;
+                    padding: 0;
+                }
+
+                .nav-links li {
+                    margin: 0;
+                }
+
+                .nav-links li a {
+                    font-size: 14px;
+                    padding: 5px 8px;
+                }
+
+                /*FIX CONTACT BUTTON*/
+                .contact-btn {
+                    padding: 6px 12px !important;
+                    font-size: 14px  !important;
+                }
+
+                /*FIX DARK MODE BUTTON*/
+                .theme-toggle-nav {
+                    font-size: 18px;
+                    padding: 5px;
+                }
+
+                /*ZUIA MSTARI MWEUPE KULIA*/
+                body {
+                    overflow-x: clip; /*Hii ni bora kuliko hidden*/
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!--HEADER NA MENU-->
+        <header>
+            <nav>
+                <div class="logo">Bagamoyo Islamic Sec</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#admission">Admission</a></li>
+                    <!--DARK MODE BUTTON-->
+                    <li><button class="theme-toggle-nav" onclick="toggleDarkMode()">🌙</button>
+                    <li><a href="#contact" class="contact-btn">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!--HOME / HERO-->
+        <section class="hero" id="home">
+            <h1>Bagamoyo Islamic Secondary School</h1>
+            <p>Quality Education with Islamic Values</p>
+            <a href="#admission" class="btn">Apply Now</a>
+        </section>
+
+        <!--ABOUT US-->
+        <section id="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <p>Bagamoyo Islamic Secondary School is located in Misikiti 
+                    Miwili Bagamoyo. We were established to provide quality Secondary 
+                    education integrated with Islamic values. We offer academic excellence 
+                    and Computer Training from Form One to Form Four, building students who 
+                    are both skilled and morally upright. </p>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2>Gallery</h2>
+                <div class="gallery">
+                    <img src="picha1.jpg" alt="Students in classroom">
+                    <img src="picha1.jpg" alt="Students in classroom">
+                    <img src="picha1.jpg" alt="Students in classroom">
+                    <img src="picha1.jpg" alt="Students in classroom">
+                    <img src="picha1.jpg" alt="Students in classroom">
+                    <img src="picha1.jpg" alt="Students in classroom">
+                </div>
+            </div>
+        </section>
+
+        <!--PROGRAMS-->
+        <section id="programs">
+            <div class="container">
+                <h2>Our Programs</h2>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <h3>Secondary Education</h3>
+                        <p>Full NECTA curriculum from Form 1 to Form 4. Science 
+                            and Arts combinations with modern laboratory facilities</p>
+                        <div class="program-card">
+                            <h3>Computer Courses</h3>
+                            <p>Short courses in MS Office, Grafic Design, and Basic 
+                                Programming for students and community memmbers. </p>
+                    </div>
+                    <div class="program-card">
+                        <h3>Islamic Studies</h3>
+                        <p>Qur'an memorization, Tajweed, Fiqh, Tawheed, and Arabic 
+                            language as part of our core curriculum.</p>
+                </div>
+            </div>
+        </section>
+
+        <!--ADMISSION-->
+        <section id="admission">
+            <div class="container">
+                <h2>Admission</h2>
+                <div class="admission-content">
+                    <p>Admissionn for Form One and transfer students 
+                        is now open. Join us for academic year 2026.</p>
+                        <h3>Requirements:</h3>
+                        <ul>
+                            <li>Primary School Leaving Certificate</li>
+                            <li>Birth Certificate Copy</li>
+                            <li>2 Pasport Size Photos</li>
+                            <li>Application Form - Tsh 10,000</li>
+                        </ul>
+                        <a href="#tel:0776581420" class="btn">Contact for Admission</a>
+            </div>
+            </div>
+        </section>
+
+        <!--CONTACT + GOOGLE MAP-->
+        <section id="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <div class="contact-info">
+                <div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:0776581420">0776581420</a><br><a href="tel:0614332581">0614332581</a></p>
+                </div>
+                <div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:bagamoyoislamic@gmail.com">bagamoyoislamic@gmail.com</a></p>
+            </div>
+            <div>
+                <h3>Location</h3>
+                <p>Masjid Hiraali of Dunda<br>Bagamoyo, Tanzania</p>
+            </div>
+                </div>
+            </div>
+        </section>
+
+            <!--GOOGLE MAP YA MASJID HIRAALI OF DUNDA-->
+            <div class="map-container">
+                <iframe  src="https://www.google.com/maps/embed?pb!1m18!1m12!1m3!1d3966.218!2d38.9125!3d-6.4489!2m3!1f0!2f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMasjid%20Hiraalli%20Dunda%2C%20Bagamoyo!5e0!3m2!1sen!2sstz!4v1700000000000!5m2!1sen!2stz" width="100%" head="450" style="border: 0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        </section>
+
+        <!--FOOTER-->
+        <footer>
+            <p>&copy; 2026 Bagamoyo Islamic Secondary School. All Right Reserved.</p>
+        </footer>
+
+        <!--DARK MODE SCRIPT-->
+        <script>
+            function toggleDarkMode() {
+                document.body.classList.toggle('dark-mode')
+                let btn = document.querySelector('.theme-toggle-nav')
+
+                if (document.body.classList.contains('dark-theme')) {
+                    btn.innerHTML = '☀';
+                    localStorage.setItem('theme', 'dark');
+                } else{
+                    btn.innerHTML = '🌙';
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+
+            //Kumbuka theme aliyochagua user//
+            window.onload = function() {
+                if (localStorage.getItem('theme') === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    document.querySelector('.theme-toggle-nav').innerHTML = '☀';
+                }
+            }
+        </script>
+
+        <!--WHATSAPP ICON INAYOCHEZA CHEZA-->
+        <a href="https://wa.me/255776581420?text=Habari%2C%20naomba%20maelezo%20kujiunga%20Form%200ne%202026%20Bagamoyo%20Islamic"
+        class="whatsapp-float"
+        target="_blank">
+        <svg xmlns="https://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+            <path d="m13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 1614.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 0 0 1-3.356-.921-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592 6.592m3.615-4.934-.197-.099-1.353-.646-.182-.065-.315-.099-.445-.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.113-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path>
+        </svg>
+    </a>
+    </body>
+</html>
